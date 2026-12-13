@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-panel: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-hover: #F8FAFC;
+  --border-main: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --dot-color: #CBD5E1;
+  --brand: #2563EB;
+  --brand-soft: #EFF6FF;
+  --brand-text: #1D4ED8;
+  --emerald-bg: #ECFDF5;
+  --emerald-border: #A7F3D0;
+  --emerald-text: #047857;
+  --amber-bg: #FFFBEB;
+  --amber-border: #FDE68A;
+  --amber-text: #B45309;
+  --rose-bg: #FFF1F2;
+  --rose-border: #FECDD3;
+  --rose-text: #BE123C;
+  --node-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --node-selected: 0 0 0 2px #2563EB, 0 8px 20px rgba(37, 99, 235, 0.14);
+}
+
+.dark {
+  --bg-canvas: #09090B;
+  --bg-panel: #18181B;
+  --bg-subtle: #27272A;
+  --bg-hover: #27272A;
+  --border-main: #27272A;
+  --border-strong: #3F3F46;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --dot-color: #27272A;
+  --brand: #3B82F6;
+  --brand-soft: rgba(59, 130, 246, 0.14);
+  --brand-text: #60A5FA;
+  --emerald-bg: rgba(16, 185, 129, 0.12);
+  --emerald-border: rgba(16, 185, 129, 0.35);
+  --emerald-text: #34D399;
+  --amber-bg: rgba(245, 158, 11, 0.12);
+  --amber-border: rgba(245, 158, 11, 0.35);
+  --amber-text: #FBBF24;
+  --rose-bg: rgba(244, 63, 94, 0.12);
+  --rose-border: rgba(244, 63, 94, 0.35);
+  --rose-text: #FB7185;
+  --node-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --node-selected: 0 0 0 2px #3B82F6, 0 8px 24px rgba(59, 130, 246, 0.25);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+/* React Flow visual overrides */
+.react-flow__controls {
+  box-shadow: var(--node-shadow) !important;
+  border: 1px solid var(--border-main) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: var(--bg-panel) !important;
+  border-bottom: 1px solid var(--border-main) !important;
+  fill: var(--text-secondary) !important;
+  color: var(--text-secondary) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-subtle) !important;
+}
+
+.react-flow__minimap {
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-main) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.react-flow__edge-path {
+  stroke: var(--border-strong);
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--brand);
+  stroke-width: 2.5;
+}
+
+.react-flow__handle {
+  width: 9px !important;
+  height: 9px !important;
+  border: 2px solid var(--bg-panel) !important;
+}
+
+.edge-flow-active .react-flow__edge-path {
+  stroke-dasharray: 6 6;
+  animation: archsimDash 0.65s linear infinite;
+}
+
+.edge-flow-fast .react-flow__edge-path {
+  stroke-dasharray: 6 6;
+  animation: archsimDash 0.25s linear infinite;
+}
+
+@keyframes archsimDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
